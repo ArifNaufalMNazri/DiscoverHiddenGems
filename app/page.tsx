@@ -1,4 +1,4 @@
-import GetGameData from "./gamesData"
+import GameData from "./gamesData"
 import { Suspense } from "react"
 
 export default async function Home() {
@@ -7,7 +7,7 @@ export default async function Home() {
     <>
       <h1>Data from API goes here</h1>
       <Suspense fallback = {<div>Loading time</div>}>
-        <GetGameData />
+        <GameData />
       </Suspense> 
     </>
   )
