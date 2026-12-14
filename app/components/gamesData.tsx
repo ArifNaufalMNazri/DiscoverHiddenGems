@@ -1,6 +1,6 @@
 
-import { gameDataProps } from "./types"
-import { displayedDataProps } from "./types"
+import { gameDataProps } from "../types"
+import { displayedDataProps } from "../types"
 import type { JSX } from "react/jsx-runtime"
 
 export async function getGameData(): Promise<displayedDataProps[]> {
