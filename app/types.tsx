@@ -22,10 +22,12 @@ export type gameDataProps = {
   publisher: string
   score_rank: number
   userscore: number
+  genre: string
 }
 
 export type displayedDataProps = {
   name: string
   score_rank: number
   owners: string
+  genre: string
 }
