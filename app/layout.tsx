@@ -2,6 +2,7 @@ import type { ChildrenProps } from "./types";
 import './globals.css'
 
 export default function RootLayout({ children }: ChildrenProps) {
+
   return (
     <html lang="en">
       <head>
