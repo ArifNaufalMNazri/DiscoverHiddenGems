@@ -22,6 +22,7 @@ export type gameDataProps = {
   publisher: string
   score_rank: number
   userscore: number
+  languages: string
   genre: string
 }
 
@@ -30,4 +31,8 @@ export type displayedDataProps = {
   score_rank: number
   owners: string
   genre: string
+}
+
+export type URLProps = {
+  searchParams: Promise<{"genre": string | undefined}>
 }
