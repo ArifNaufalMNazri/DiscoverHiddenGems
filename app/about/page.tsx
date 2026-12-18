@@ -1,16 +1,19 @@
 import { JSX } from "react/jsx-runtime";
 import Image from "next/image";
+import { Suspense } from "react";
 
 export default function Home(): JSX.Element {
   return (
     <article id = 'about-page'>
       <div className = 'about-sections' id = 'section-1'>
-        <Image 
-        width = {200}
-        height = {200}
-        src = '/Logo.webp'
-        alt = 'Ruby logo'
-      />
+        <Suspense fallback = {<div className = 'imag-skeleton'></div>}>
+          <Image 
+          width = {200}
+          height = {200}
+          src = '/Logo.webp'
+          alt = 'Ruby logo'
+        />
+      </Suspense>
       <h1>Why?</h1>
       <p className = 'about-desc'>
         At first, it was difficult coming up with ideas or discovering what problems to solve.
@@ -20,13 +23,15 @@ export default function Home(): JSX.Element {
       </p>
     </div>
     <div className = 'about-sections' id = 'section-2'>
-      <Image 
-        width = {300}
-        height = {155}
-        src = '/CodeSnippet.jpg'
-        alt = 'Code Snippet'
-        id = 'CodeSnippet-img'
-      />
+      <Suspense fallback = {<div className = 'imag-skeleton'></div>}>
+        <Image 
+          width = {300}
+          height = {155}
+          src = '/CodeSnippet.jpg'
+          alt = 'Code Snippet'
+          id = 'CodeSnippet-img'
+        />
+      </Suspense>
       <h3>How?</h3>
       <p className = 'about-desc'>
         This led to the creation of DiscoverHiddenGems, my first website, where I find less popular 
@@ -37,13 +42,15 @@ export default function Home(): JSX.Element {
     </div>
     
     <div className = 'about-sections' id = 'section-3'>
-        <Image
-          width = {150}
-          height = {150}
-          src = '/Me.jpeg'
-          alt = 'Me'
-          id = 'Me-img'
-        /> 
+        <Suspense fallback = {<div className = 'imag-skeleton'></div>}>
+          <Image
+            width = {150}
+            height = {150}
+            src = '/Me.jpeg'
+            alt = 'Me'
+            id = 'Me-img'
+          /> 
+        </Suspense>
         <h3>What('s up)?</h3>
         <p className = 'about-desc'>
           I'm Arif. I'm 17 and fresh out of highschool, and I'm looking to make a difference I'm 
