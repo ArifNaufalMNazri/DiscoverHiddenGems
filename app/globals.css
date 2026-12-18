@@ -218,3 +218,31 @@ footer {
     padding: 0px;
 
 }
+
+#about-page{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.about-sections{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding-bottom: 10px;
+    padding-top: 10px;
+}
+
+#section-1{
+      background-color: #8200A3;
+}
+
+#section-3{
+    background-color: #C224C0;
+}
+
+.about-desc{
+    text-align: center;
+    max-width: 300px;
+}
