@@ -3,6 +3,7 @@ import { Suspense } from "react"
 import  Form  from 'next/form'
 import type { URLProps } from "./types"
 import GenreBtns from "./components/GenreBtns"
+import Image from "next/image"
 
 const genres: string[] = ['Action', 
                           'Adventure', 
@@ -20,7 +21,21 @@ export default async function Home({searchParams}: URLProps) {
 
   return (
     <>
-      <h1>Data from API goes here</h1>
+      <div id = 'Main-title'>
+        <h1>DiscoverHiddenGems</h1>
+        <Image 
+           width = {70}
+           height = {70}
+           src = '/Logo.webp'
+           alt = 'Main Ruby Logo'
+           id = 'Main-Logo'
+        />
+      </div>
+      <div id = 'desc-container'>
+      <p>
+        Discover games that don't appear on your recommended list. Who knows? They may just be a hidden gem!
+      </p>
+      </div>
       <GenreBtns genres={genres} />
       <div id = 'game-section'>
         <Suspense fallback = {<div>Loading time</div>}>
