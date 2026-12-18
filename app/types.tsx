@@ -30,6 +30,7 @@ export type displayedDataProps = {
   name: string
   score_rank: number
   owners: string
+  publisher: string
   genre: string
 }
 
