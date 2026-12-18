@@ -38,7 +38,14 @@ export default async function Home({searchParams}: URLProps) {
       </div>
       <GenreBtns genres={genres} />
       <div id = 'game-section'>
-        <Suspense fallback = {<div>Loading time</div>}>
+        <Suspense fallback = {
+          <Image
+            width = {400}
+            height = {400}
+            src = '/loading.gif'
+            alt = 'loading gif'
+          />
+        }>
           <GameData searchParams={searchParams}/>
         </Suspense> 
       </div>

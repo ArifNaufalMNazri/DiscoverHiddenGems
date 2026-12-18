@@ -37,11 +37,20 @@ export default async function GameData({searchParams} : URLProps): Promise<JSX.E
 
   return (
     <>
-      <h3>Number of games found: {filteredData.length}</h3>
-      <ul>
+      <h2>Genre: {genres === undefined ? 'All' : genres}  | Games: {filteredData.length}</h2>
+      <ul className = 'games-list'>
         {filteredData.map( (value, index) => 
            {
-            return <li key = {index}>Name: {value.name}, Score_rank: {value.score_rank}, Owners: {value.owners}</li>
+            return <li key = {index}>
+              <div className = 'game-card'>
+                <h3>Name: {value.name}</h3>
+                <div className= 'game-extra-info'>
+                  <p>User rating: {value.score_rank} </p>
+                  <p>Owners: {value.owners}</p>
+                  <p>Publisher: {value.publisher}</p>
+                </div>
+              </div>
+              </li>
            } 
           )
         }
