@@ -1,6 +1,10 @@
+
  body {
-  background-color: grey;
+  background-image: linear-gradient(#8200A3, #9D297A);
   color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   margin: 0;
  }
 
@@ -18,6 +22,7 @@
   min-height: 65px;
   padding: 5px;
   padding-bottom: 2px;
+  margin-bottom: 10px;
   height: fit-content;
   background-color: #770879;
  }
@@ -79,4 +84,96 @@ footer {
     display: flex;
     align-items: center;
     justify-content: space-around;
+}
+
+#Main-title{
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#genre-btn-container{
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 350px;
+    max-width: 400px;
+    justify-content: space-around;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 20px;
+}
+
+.genre-btn{
+    margin: 3px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-style: bold;
+}
+
+.genre-btn:hover{
+    transform: translateY(-1px);
+    border: 1px solid yellow;
+}
+
+.genre-btn:active{
+    transform: translateY(1px);
+    border: none;
+}
+
+#genres-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#desc-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0px auto;
+    max-width:300px;
+    text-align: center;
+}
+
+#Action{
+    background-color: #D12C3D;
+}
+
+#Adventure{
+    background-color: #6AC13D;
+}
+
+#Casual{
+    background-color: #D1BC3D
+}
+
+#Indie{
+    background-color: #2C9AD1;
+}
+
+#Massively\+Multiplayer{
+    background-color: #D16B2C;
+}
+
+#RPG {
+    background-color: #D12C8F;
+}
+
+#Sports{
+    background-color: #10D39C;
+}
+
+#Simulation {
+    background-color: #2C34D1;
+}
+
+#Strategy {
+    background-color: #EEFF00;
+}
+
+#All {
+    background-color: #89E4F4;
 }
