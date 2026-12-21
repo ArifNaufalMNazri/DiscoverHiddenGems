@@ -46,3 +46,5 @@ export default async function Home({searchParams}: URLProps) {
     </>
   )
 }
+
+//Need to update main branch after merge, so dummy branch to make the pull request
