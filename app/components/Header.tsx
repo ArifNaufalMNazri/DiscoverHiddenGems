@@ -13,27 +13,27 @@ export default function Header(): JSX.Element {
     <header>
       <div id = 'Logo'>
         <Image 
-        width = {60}
-        height = {60}
+        width = {50}
+        height = {50}
         src = {'/Logo.webp'}
         alt = 'Ruby Logo'
         id = 'header-img'
         />
-        <h2><Link className = 'links' href = '/'>DiscoverHiddenGems</Link></h2>
+        <h3><Link className = 'links' href = '/'>DiscoverHiddenGems</Link></h3>
       </div>
       <nav id = 'nav-bar'>
-          <h3 className = 'link-item'>
+          <p className = 'link-item'>
             <Link 
                className = {clsx('links', path === '/' ? 'active': '')}
                href = '/'
             >Home</Link>
-          </h3>
-          <h3 className = 'link-item'>
+          </p>
+          <p className = 'link-item'>
             <Link 
                className = {clsx('links', path === '/about' ? 'active': '')}
                href = '/about'
                >About</Link>
-          </h3>
+          </p>
       </nav>
     </header>
   )
