@@ -16,7 +16,7 @@ export default function Footer(): JSX.Element {
           />
           <h3>DiscoverHiddenGems</h3>
         </div>
-        <p>DiscoverHiddenGems 2026. All rights reserved</p>
+        <p>DiscoverHiddenGems 2026.</p>
         <p>Designed by Arif Naufal, 2026</p>
       </section>
       <section id = 'right-section'>

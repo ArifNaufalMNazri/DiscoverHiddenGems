@@ -4,6 +4,7 @@ import  Form  from 'next/form'
 import type { URLProps } from "./types"
 import GenreBtns from "./components/GenreBtns"
 import Image from "next/image"
+import LoadingPage from "./components/LoadingPage"
 
 const genres: string[] = ['Action', 
                           'Adventure', 
@@ -33,22 +34,17 @@ export default async function Home({searchParams}: URLProps) {
       </div>
       <div id = 'desc-container'>
       <p>
-        Discover games that don't appear on your recommended list. Who knows? They may just be a hidden gem!
+        Discover games that don't appear on your recommended list. They may just be a hidden gem!
       </p>
       </div>
       <GenreBtns genres={genres} />
       <div id = 'game-section'>
-        <Suspense fallback = {
-          <Image
-            width = {400}
-            height = {400}
-            src = '/loading.gif'
-            alt = 'loading gif'
-          />
-        }>
+        <LoadingPage>
           <GameData searchParams={searchParams}/>
-        </Suspense> 
+        </LoadingPage>
       </div>
     </>
   )
 }
+
+//Need to update main branch after merge, so dummy branch to make the pull request
