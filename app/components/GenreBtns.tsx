@@ -13,7 +13,7 @@ const Jersey20 = Jersey_20({
 
 export default function GenreBtns(props: genreProps): JSX.Element {
   const genreBtnArray = props.genres.map(genre => {
-    return <button className = {clsx('genre-btn', Jersey20.className)} id = {genre} type = 'submit' name = 'genre' value = {genre} key = {genre}>{genre}</button>
+    return <button className = {clsx('genre-btn', Jersey20.className)} id = {genre === 'Massively Multiplayer' ? 'Massively+Multiplayer' : genre} type = 'submit' name = 'genre' value = {genre.toLowerCase()} key = {genre}>{genre}</button>
   })
 
   return (
