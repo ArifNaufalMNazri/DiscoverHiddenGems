@@ -10,7 +10,7 @@ const genres: string[] = ['Action',
                           'Adventure', 
                           'Casual', 
                           'Indie', 
-                          'Massively+Multiplayer', 
+                          'Massively Multiplayer', 
                           'RPG', 
                           'Simulation', 
                           'Sports', 
@@ -34,7 +34,7 @@ export default async function Home({searchParams}: URLProps) {
       </div>
       <div id = 'desc-container'>
       <p>
-        Discover games that don't appear on your recommended list. They may just be a hidden gem!
+        Click one of the button to get a list of less popular games of a particular genre. They may just be a hidden gem!
       </p>
       </div>
       <GenreBtns genres={genres} />

@@ -91,11 +91,13 @@ footer {
 
 #left-section{
     margin-left: 5px;
+    max-width: 140px;
 }
 
 #right-section{
     position: absolute;
     right: 5px;
+    max-width: 190px;
 }
 
 #top-links{
@@ -245,4 +247,14 @@ footer {
 .about-desc{
     text-align: center;
     max-width: 300px;
+}
+
+.error-page{
+    text-align: center;
+    padding: 5px;
+    margin-top: 10px;
+}
+
+#Main-title > h1 {
+    font-size: 38px;
 }

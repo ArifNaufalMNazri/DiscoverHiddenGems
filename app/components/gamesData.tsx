@@ -1,31 +1,42 @@
-
+import FailedFetch from "./FailedFetch"
 import { gameDataProps, URLProps } from "../types"
 import { displayedDataProps } from "../types"
 import type { JSX } from "react/jsx-runtime"
 
-async function getGameData(genre: string | undefined): Promise<gameDataProps[]> {
+async function getGameData(genre: string | undefined): Promise<gameDataProps[] | null> {
   let dataValues: gameDataProps[] = []
-  if (genre != undefined && genre != 'All') {
-    const res = await fetch(`https://steamspy.com/api.php?request=genre&genre=${genre}`)
-    const data = await res.json()
-    dataValues = Object.values(data)
+  if (genre != undefined && genre != 'all') {
+    try{
+      const res: Response | boolean = await fetch(`https://steamspy.com/api.php?request=genre&genre=${genre}`)
+      const data = await res.json()
+      dataValues = Object.values(data)
+    }catch(err){
+     return null
+    }
   } else {
-    const res = await fetch(`https://steamspy.com/api.php?request=all&page=1`)
-    const data = await res.json()
-    dataValues = Object.values(data)
+    try{ 
+      const res = await fetch(`https://steamspy.com/api.php?request=all&page=1`)
+      const data = await res.json()
+      dataValues = Object.values(data)
+    }catch(err){
+      return null
+    }
   }
   return dataValues
 }
 
-function filterGameData(gameData: gameDataProps[]): displayedDataProps[] {
-  return gameData.filter(game => 
+function filterGameData(gameData: gameDataProps[] | null): displayedDataProps[] | null {
+  const data = 
+  gameData ? gameData.filter(game => 
     game.score_rank > 75 && 
     (
      game.owners === "0 .. 20,000" || 
      game.owners === "20,000 .. 50,000" || 
      game.owners === "50,000 .. 100,000"
     )
-  )
+  ) :
+  null
+  return data
 }
 
 export default async function GameData({searchParams} : URLProps): Promise<JSX.Element>{
@@ -35,9 +46,9 @@ export default async function GameData({searchParams} : URLProps): Promise<JSX.E
   const gameData = await getGameData(genres)
   const filteredData = filterGameData(gameData)
 
-  return (
+  return filteredData && filteredData.length > 0 ? (
     <>
-      <h2>Genre: {genres === undefined ? 'All' : genres}  | Games: {filteredData.length}</h2>
+      <h2>Genre: {genres === undefined ? 'All' : genres.toUpperCase()}  | Games: {filteredData.length}</h2>
       <ul className = 'games-list'>
         {filteredData.map( (value, index) => 
            {
@@ -56,5 +67,6 @@ export default async function GameData({searchParams} : URLProps): Promise<JSX.E
         }
       </ul>
     </>
-  )
+  ) : 
+  <FailedFetch dataArray = {filteredData}/>
 }
