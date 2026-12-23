@@ -1,5 +1,6 @@
 "use client"
 
+//Dependencies
 import type { JSX } from "react/jsx-runtime";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,6 +12,7 @@ export default function Header(): JSX.Element {
 
   return (
     <header>
+
       <div id = 'Logo'>
         <Image 
         width = {50}
@@ -19,8 +21,11 @@ export default function Header(): JSX.Element {
         alt = 'Ruby Logo'
         id = 'header-img'
         />
-        <h3><Link className = 'links' href = '/'>DiscoverHiddenGems</Link></h3>
+        <h3>
+          <Link className = 'links' href = '/'>DiscoverHiddenGems</Link>
+        </h3>
       </div>
+
       <nav id = 'nav-bar'>
           <p className = 'link-item'>
             <Link 
@@ -32,9 +37,10 @@ export default function Header(): JSX.Element {
             <Link 
                className = {clsx('links', path === '/about' ? 'active': '')}
                href = '/about'
-               >About</Link>
+            >About</Link>
           </p>
       </nav>
+      
     </header>
   )
 }

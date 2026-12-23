@@ -1,3 +1,4 @@
+//Dependencies
 import type { ChildrenProps } from "./types";
 import './globals.css'
 import { Jersey_20 } from 'next/font/google'
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: ChildrenProps) {
         <meta charSet = "UTF-8"/>
         <title>Discover Hidden Gems</title>
       </head>
+      
       <body>
         <Header />
         {children}
