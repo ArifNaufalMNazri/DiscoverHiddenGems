@@ -27,6 +27,7 @@ export type gameDataProps = {
 }
 
 export type displayedDataProps = {
+  appid: string
   name: string
   score_rank: number
   owners: string

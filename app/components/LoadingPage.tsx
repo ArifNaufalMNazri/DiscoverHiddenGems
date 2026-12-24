@@ -1,4 +1,6 @@
 "use cache"
+
+//Dependencies
 import type { JSX } from "react/jsx-runtime"
 import { Suspense } from "react"
 import Image from "next/image"
