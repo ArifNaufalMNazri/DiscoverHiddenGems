@@ -1,7 +1,11 @@
+"use client"
+
 import type { displayedDataProps } from "../types";
+import { useState } from "react";
 import type { JSX } from "react/jsx-runtime";
-import HeaderImg from "./HeaderImg";
+import GameHeaderImg from "./GameHeaderImg";
 import { Suspense } from "react";
+import MoreInfo from "./MoreInfo";
 
 export default function GameCards({ data }: 
   { data: displayedDataProps[]}
@@ -14,13 +18,12 @@ export default function GameCards({ data }:
                 return (
                   <li key = {index}>
                       <div className = 'game-card'>
-                        <HeaderImg url = {headerUrl} />
-                        <h3>Name: {value.name}</h3>
-                        <div className= 'game-extra-info'>
-                          <p>User rating: {value.score_rank} </p>
-                          <p>Owners: {value.owners}</p>
-                          <p>Publisher: {value.publisher}</p>
+                        <GameHeaderImg url = {headerUrl} />
+                        <div className = 'game-mainInfo'>
+                          <h2>{value.name}</h2>
+                          <p>Developer: {value.developer}</p>
                         </div>
+                        <MoreInfo index = {index} data = {value} key = {index}/>
                       </div>
                   </li>
                 )

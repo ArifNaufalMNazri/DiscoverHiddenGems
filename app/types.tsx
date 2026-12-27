@@ -29,10 +29,12 @@ export type gameDataProps = {
 export type displayedDataProps = {
   appid: string
   name: string
-  score_rank: number
+  userscore: number
   owners: string
+  developer: string
   publisher: string
   genre: string
+  initialprice: string
 }
 
 export type URLProps = {

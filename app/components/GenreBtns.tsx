@@ -29,6 +29,7 @@ export default function GenreBtns(): JSX.Element {
                 name = 'genre' 
                 value = {genre.toLowerCase()} 
                 key = {genre}
+                title = {`Genre: ${genre} `}
               >{genre}</button>
     }
 )

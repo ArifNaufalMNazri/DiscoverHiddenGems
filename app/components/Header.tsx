@@ -22,7 +22,7 @@ export default function Header(): JSX.Element {
         id = 'header-img'
         />
         <h3>
-          <Link className = 'links' href = '/'>DiscoverHiddenGems</Link>
+          <Link className = 'links' href = '/' title = 'Go to Home page'>DiscoverHiddenGems</Link>
         </h3>
       </div>
 
@@ -31,12 +31,14 @@ export default function Header(): JSX.Element {
             <Link 
                className = {clsx('links', path === '/' ? 'active': '')}
                href = '/'
+               title = 'Go to Home page'
             >Home</Link>
           </p>
           <p className = 'link-item'>
             <Link 
                className = {clsx('links', path === '/about' ? 'active': '')}
                href = '/about'
+               title = 'Go to About page'
             >About</Link>
           </p>
       </nav>
