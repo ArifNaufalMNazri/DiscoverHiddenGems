@@ -4,9 +4,18 @@ import { gameDataProps, URLProps } from "../types"
 import { displayedDataProps } from "../types"
 import GameCards from "./GameCards"
 import type { JSX } from "react/jsx-runtime"
+import { cacheLife } from "next/cache"
 
 //Fetch data from  SteamSPY API and return array of objects
 async function getGameData(genre: string | undefined): Promise<gameDataProps[] | null> {
+  "use cache"
+  cacheLife({
+    stale: 300, 
+    revalidate: 600, 
+    expire: 3600
+  }) 
+  console.log('If youre seeing this, the data has not been cached yet')
+
   let dataValues: gameDataProps[] = []
 
   if (genre != undefined && genre != 'all') {//Returns games of specific genre

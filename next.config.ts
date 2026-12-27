@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  logging: { fetches: {fullUrl: true }},
   turbopack: {
     rules: {
       "*.css": {

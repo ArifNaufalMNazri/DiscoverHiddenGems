@@ -27,8 +27,6 @@ export default function Footer(): JSX.Element {
          <p><Link href = '/' className = 'links' title = 'Go to Home page'>Home</Link></p>
          <p><Link href = '/' className = 'links' title = 'Go to About page'>About</Link></p>
         </div>
-      { /* <p>My whatsapp: 0182357494</p>
-        <p>My Gmail: arifnaufalmnazri@gmail.com</p>*/}
       </section>
       
     </footer>
