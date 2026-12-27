@@ -13,11 +13,12 @@
 
  #game-section {
   max-height: 600px;
-  max-width: 500px;
+  max-width: 480px;
   background-image: linear-gradient(#FF07C9, #940074);
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
   margin-right: auto;
   margin-left: auto;
   margin-top: 40px;
@@ -28,6 +29,8 @@
   scrollbar-color: #D9D9D9 #FF07C9;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
+  padding: 3px;
+  border: 1px solid black;
  }
 
  #game-section::-webkit-scrollbar-track{
@@ -211,7 +214,7 @@ footer {
     height: fit-content;
     border-radius: 8px;
     margin: 5px ;
-    margin-right: 30px;
+    margin-right: 25px;
     margin-left: -5px;
     padding: 3px 0px 0px 0px;
     position: relative;
