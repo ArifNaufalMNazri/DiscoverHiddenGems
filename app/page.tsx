@@ -11,8 +11,8 @@ export default async function Home({searchParams}: URLProps) {
       <div id = 'Main-title'>
         <h1>DiscoverHiddenGems</h1>
         <Image 
-           width = {70}
-           height = {70}
+           width = {65}
+           height = {65}
            src = '/Logo.webp'
            alt = 'Main Ruby Logo'
            id = 'Main-Logo'
