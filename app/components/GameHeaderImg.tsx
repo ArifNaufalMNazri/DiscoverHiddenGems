@@ -7,8 +7,8 @@ export default function HeaderImg({ url }: { url: string}) {
     <img 
       src = {url}
       alt = 'No Header Image Found'
-      height = {170}
-      width = {390}
+      height = {150}
+      width = {300}
       ref = {ImageRef}
       className = 'header-img'
       title = 'Game Header Image'
