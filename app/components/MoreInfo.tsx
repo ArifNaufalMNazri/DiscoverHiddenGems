@@ -37,11 +37,11 @@ export default function MoreInfoBtn({ index, data }:
         <div className = 'more-info-desc'>
           <p>Estimated owners: {data.owners}</p>
           <p>User score: {data.userscore}</p>
-          <p>Initial price: ${Number(data.initialprice)/100}</p>
+          <p>Initial price: {Number(data.initialprice) === 0 ? 'FREE' : `$${Number(data.initialprice)/100}`}</p>
           <p>Publisher: {data.publisher}</p>
         </div>
         <div className = 'more-info-goto'>
-          <p>Click the image to its Steam page</p>
+          <p>Click the image to go to its Steam page</p>
           <a
           href = {`https://store.steampowered.com/app/${data.appid}/`}
           target = {"_blank"}>

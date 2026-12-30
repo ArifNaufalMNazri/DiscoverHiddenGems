@@ -5,6 +5,7 @@ import { displayedDataProps } from "../types"
 import GameCards from "./GameCards"
 import type { JSX } from "react/jsx-runtime"
 import { cacheLife } from "next/cache"
+import randomizeData from "./randomizeData"
 
 //Fetch data from  SteamSPY API and return array of objects
 async function getGameData(genre: string | undefined): Promise<gameDataProps[] | null> {
@@ -14,7 +15,6 @@ async function getGameData(genre: string | undefined): Promise<gameDataProps[] |
     revalidate: 600, 
     expire: 3600
   }) 
-  console.log('If youre seeing this, the data has not been cached yet')
 
   let dataValues: gameDataProps[] = []
 
@@ -63,16 +63,17 @@ export default async function GameData({searchParams} : URLProps): Promise<JSX.E
   //Get filtered game data based on genre
   const gameData = await getGameData(genres)
   const filteredData = gameData ? filterGameData(gameData) : []
-  const dataPresent: boolean =  gameData  && filteredData.length > 0 ? true : false
+  const randomizedData = await randomizeData(filteredData)
+  const dataPresent: boolean =  gameData  && randomizedData.length > 0 ? true : false
 
   return dataPresent ? (
     <>
       <h2>
         Genre: {genres === undefined ? 'All' : genres.toUpperCase()}  | 
-        Games: {filteredData.length}
+        Games: {randomizedData.length}
       </h2>
       <ul className = 'games-list'>
-        <GameCards data = {filteredData}/>
+        <GameCards data = {randomizedData}/>
       </ul>
     </>
   ) : 
